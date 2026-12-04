@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D MAP — Serve the Neighbourhood</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <main class="main-panel">
+
+      <!-- ==================== HOME SCREEN ==================== -->
+      <section id="home-screen" class="screen screen--home" aria-label="Home Screen">
+        <div class="home-header">
+          <div class="title-banner">D MAP</div>
+          <p class="home-subtitle">SERVE THE NEIGHBOURHOOD</p>
+        </div>
+
+        <!-- Animated Neighbourhood Illustration -->
+        <div class="home-illustration" aria-hidden="true">
+          <svg viewBox="0 0 440 160" class="home-svg">
+            <rect x="0" y="0" width="440" height="160" rx="12" fill="#d8f3dc"/>
+            <!-- Roads -->
+            <rect x="0" y="72" width="440" height="22" fill="#475569"/>
+            <line x1="8" y1="83" x2="432" y2="83" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="12 10"/>
+            <rect x="206" y="0" width="22" height="160" fill="#475569"/>
+            <line x1="217" y1="6" x2="217" y2="154" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="10 8"/>
+            <!-- Pond -->
+            <ellipse cx="365" cy="126" rx="44" ry="20" fill="#38bdf8" stroke="#1b2a4a" stroke-width="2.2"/>
+            <ellipse cx="365" cy="126" rx="26" ry="10" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.7"/>
+            <!-- Dashed Route Lines -->
+            <line x1="72" y1="48" x2="156" y2="42" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <line x1="72" y1="48" x2="296" y2="44" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <line x1="72" y1="48" x2="146" y2="124" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <!-- MY HOME -->
+            <g transform="translate(46, 20)">
+              <rect x="6" y="18" width="42" height="30" rx="3" fill="#fde047" stroke="#1b2a4a" stroke-width="2.2"/>
+              <polygon points="2,20 27,2 52,20" fill="#f97316" stroke="#1b2a4a" stroke-width="2.2"/>
+              <rect x="21" y="30" width="12" height="18" rx="2" fill="#9c6644" stroke="#1b2a4a" stroke-width="1.8"/>
+              <line x1="42" y1="10" x2="42" y2="-4" stroke="#1b2a4a" stroke-width="2"/>
+              <polygon points="42,-4 54,0 42,4" fill="#ef4444" stroke="#1b2a4a" stroke-width="1.5"/>
+            </g>
+            <!-- Resident Houses -->
+            <g transform="translate(136, 22)">
+              <rect x="4" y="14" width="28" height="22" rx="2" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+              <polygon points="1,16 18,3 35,16" fill="#8b5cf6" stroke="#1b2a4a" stroke-width="2"/>
+              <rect x="13" y="24" width="9" height="12" fill="#9c6644" stroke="#1b2a4a" stroke-width="1.5"/>
+            </g>
+            <g transform="translate(278, 24)">
+              <rect x="4" y="14" width="28" height="22" rx="2" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+              <polygon points="1,16 18,3 35,16" fill="#3b82f6" stroke="#1b2a4a" stroke-width="2"/>
+              <rect x="13" y="24" width="9" height="12" fill="#9c6644" stroke="#1b2a4a" stroke-width="1.5"/>
+            </g>
+            <g transform="translate(126, 102)">
+              <rect x="4" y="14" width="28" height="22" rx="2" fill="#ffffff" stroke="#1b2a4a" stroke-width="2"/>
+              <polygon points="1,16 18,3 35,16" fill="#ef4444" stroke="#1b2a4a" stroke-width="2"/>
+              <rect x="13" y="24" width="9" height="12" fill="#9c6644" stroke="#1b2a4a" stroke-width="1.5"/>
+            </g>
+            <!-- Trees -->
+            <g transform="translate(250, 110)">
+              <rect x="7" y="18" width="6" height="10" fill="#78350f"/>
+              <circle cx="10" cy="12" r="10" fill="#22c55e" stroke="#1b2a4a" stroke-width="1.8"/>
+            </g>
+            <g transform="translate(390, 26)">
+              <rect x="7" y="18" width="6" height="10" fill="#78350f"/>
+              <circle cx="10" cy="12" r="10" fill="#22c55e" stroke="#1b2a4a" stroke-width="1.8"/>
+            </g>
+          </svg>
+        </div>
+
+        <p class="home-description">
+          You are the neighbourhood's service provider. Visit every home in the correct order, starting with the nearest home!
+        </p>
+
+        <div class="home-dsa-box">
+          <strong>PRIORITY QUEUE (MIN-HEAP)</strong>
+          <span>Houses are stored in a binary Min-Heap keyed by Euclidean distance from MY HOME. Smaller distance = higher priority!</span>
+        </div>
+
+        <div class="home-actions">
+          <button id="btn-play" class="arcade-btn arcade-btn--green" type="button">PLAY GAME</button>
+          <button id="btn-how-to-play" class="arcade-btn arcade-btn--purple" type="button">HOW TO PLAY</button>
+        </div>
+      </section>
+
+      <!-- ==================== HOW TO PLAY SCREEN ==================== -->
+      <section id="howto-screen" class="screen screen--howto" aria-label="How To Play" hidden>
+        <div class="top-bar">
+          <button id="btn-howto-home" class="mini-btn" type="button">&larr; HOME SCREEN</button>
+          <div class="title-banner title-banner--sm">HOW TO PLAY</div>
+          <button id="btn-howto-play" class="mini-btn mini-btn--green" type="button">PLAY GAME &rarr;</button>
+        </div>
+
+        <div class="howto-grid">
+          <div class="howto-card">
+            <h3>PRIORITY QUEUE &amp; MIN-HEAP</h3>
+            <p><strong>PRIORITY QUEUE:</strong> Gives priority to the element with the highest priority.</p>
+            <p><strong>MIN-HEAP:</strong> The smallest distance has the highest priority, so the nearest unserved house is always at the root.</p>
+          </div>
+          <div class="howto-card">
+            <h3>HEAP OPERATIONS</h3>
+            <ul class="howto-list">
+              <li><code>INSERT</code> Add a generated house into the Priority Queue.</li>
+              <li><code>PEEK</code> View the nearest unserved house without removing it.</li>
+              <li><code>EXTRACT-MIN</code> Remove the nearest house when served.</li>
+            </ul>
+          </div>
+          <div class="howto-card">
+            <h3>GAME OBJECTIVE</h3>
+            <p>Choose a service (<strong>Electricity</strong>, <strong>Food</strong>, or <strong>Water</strong>), then click houses on the map in <strong>ascending distance order</strong> starting from the nearest home.</p>
+            <p class="howto-warn">Clicking a house out of order immediately ends the game!</p>
+          </div>
+          <div class="howto-card">
+            <h3>MIN-HEAP EXAMPLE</h3>
+            <pre class="mini-heap-ascii">      H3 (25)   &larr; Root (Nearest)
+     /       \
+  H1 (42)   H5 (58)
+  /     \
+H2(70) H4(85)</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== GAME SCREEN ==================== -->
+      <section id="game-screen" class="screen screen--game" aria-label="Game Screen" hidden>
+        <!-- TOP BAR -->
+        <header class="top-bar">
+          <button id="btn-home" class="mini-btn" type="button">HOME SCREEN</button>
+          <div class="title-banner">D MAP</div>
+          <div class="top-right-controls">
+            <button id="btn-new-game" class="mini-btn mini-btn--orange" type="button">NEW MAP</button>
+          </div>
+        </header>
+
+        <!-- MAIN CONTENT: MAP + SERVICE SIDEBAR -->
+        <div class="game-layout">
+          <!-- LEFT / CENTER: NEIGHBOURHOOD MAP -->
+          <div class="map-column">
+            <div class="map-frame">
+              <svg id="neighbourhood-map" viewBox="0 0 620 420" class="map-svg" aria-label="Neighbourhood Map"></svg>
+            </div>
+            <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+              Choose a service and click the nearest unserved house!
+            </div>
+          </div>
+
+          <!-- RIGHT SIDEBAR: SERVICE SELECTION & PROGRESS -->
+          <aside class="sidebar-column">
+            <div class="panel-box">
+              <h2 class="panel-heading">CHOOSE SERVICE</h2>
+              <div class="service-buttons">
+                <button id="svc-electricity" class="svc-btn svc-btn--electricity svc-btn--active" type="button" data-service="Electricity">
+                  <span class="svc-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.3 1.3 2.1h4.4c.1-.8.6-1.6 1.3-2.1A6 6 0 0 0 12 3z" fill="#fde047" stroke="#1b2a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>Electricity</span>
+                </button>
+                <button id="svc-food" class="svc-btn svc-btn--food" type="button" data-service="Food">
+                  <span class="svc-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path d="M12 6c-2-2-5.5-1.5-6.5 2-1.2 4 1.5 10 4.5 11.5 1 .5 2 0 2 0s1 .5 2 0c3-1.5 5.7-7.5 4.5-11.5-1-3.5-4.5-4-6.5-2z" fill="#ef4444" stroke="#1b2a4a" stroke-width="2"/>
+                      <path d="M12 6c0-2 1.5-3.5 3-3.5" stroke="#16a34a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span>Food</span>
+                </button>
+                <button id="svc-water" class="svc-btn svc-btn--water" type="button" data-service="Water">
+                  <span class="svc-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path d="M12 2.5C12 2.5 5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z" fill="#38bdf8" stroke="#1b2a4a" stroke-width="2"/>
+                    </svg>
+                  </span>
+                  <span>Water</span>
+                </button>
+              </div>
+              <div id="selected-service-label" class="selected-service-label">
+                Selected Service: <strong>Electricity</strong>
+              </div>
+            </div>
+
+            <div class="panel-box progress-panel">
+              <h2 class="panel-heading">NEIGHBOURHOOD STATUS</h2>
+              <div class="stat-rows">
+                <div class="stat-row"><span>RESIDENTS:</span><strong id="stat-total">0</strong></div>
+                <div class="stat-row"><span>SERVED:</span><strong id="stat-served">0 / 0</strong></div>
+                <div class="stat-row"><span>REMAINING:</span><strong id="stat-remaining">0</strong></div>
+              </div>
+              <div class="progress-track">
+                <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="next-target-box">
+                <div><span>NEXT HOUSE:</span> <strong id="next-house-id">--</strong></div>
+                <div><span>DISTANCE:</span> <strong id="next-house-dist">--</strong></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- BOTTOM: PRIORITY QUEUE (MIN-HEAP) VISUALIZATION -->
+        <section class="panel-box heap-section" aria-label="Priority Queue Min-Heap Visualization">
+          <div class="heap-header">
+            <span class="heap-title">PRIORITY QUEUE – MIN HEAP</span>
+            <span class="heap-legend">
+              <strong>Root</strong> = nearest house &bull; <strong>Smaller distance</strong> = higher priority &bull; <strong>Extract-Min</strong> = serve nearest
+            </span>
+          </div>
+          <div class="heap-content">
+            <div class="heap-tree-wrap">
+              <svg id="heap-tree-svg" viewBox="0 0 560 155" class="heap-tree-svg"></svg>
+            </div>
+            <div class="heap-list-wrap">
+              <div class="heap-list-title">ASCENDING DISTANCE ORDER</div>
+              <ol id="heap-sorted-list" class="heap-sorted-list"></ol>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== RESIDENT COUNT PROMPT MODAL ==================== -->
+      <div id="resident-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resident-modal-title" hidden>
+        <div class="result-card result-card--prompt">
+          <h2 id="resident-modal-title" class="prompt-title">GENERATE NEIGHBOURHOOD</h2>
+          <p class="prompt-desc">How many residents do you want to add?</p>
+          <form id="resident-form" class="prompt-form">
+            <label class="prompt-label" for="resident-input">Residents (3 – 10):</label>
+            <input id="resident-input" class="prompt-input" type="number" min="3" max="10" value="5" required>
+            <p id="resident-error" class="prompt-error" hidden>Please enter a number between 3 and 10.</p>
+            <div class="result-actions">
+              <button type="submit" class="arcade-btn arcade-btn--green">START SERVING</button>
+              <button id="btn-prompt-cancel" type="button" class="arcade-btn arcade-btn--purple">CANCEL</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==================== WIN OVERLAY ==================== -->
+      <div id="win-overlay" class="modal-overlay" role="dialog" aria-modal="true" hidden>
+        <div class="result-card result-card--win">
+          <h2 class="result-title">YOU WIN!</h2>
+          <p class="result-sub">NEIGHBOURHOOD SUCCESSFULLY SERVED!</p>
+          <div class="result-stats">
+            <div class="result-row"><span>Total Residents</span><strong id="win-total">0</strong></div>
+            <div class="result-row"><span>Houses Served</span><strong id="win-served">0</strong></div>
+            <div class="result-row"><span>Status</span><strong id="win-status">100% Complete</strong></div>
+          </div>
+          <div class="order-box">
+            <div class="order-title">CORRECT SERVING ORDER</div>
+            <ul id="win-order-list" class="order-list"></ul>
+          </div>
+          <div class="result-actions">
+            <button id="btn-win-again" class="arcade-btn arcade-btn--green" type="button">PLAY AGAIN</button>
+            <button id="btn-win-menu" class="arcade-btn arcade-btn--purple" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== GAME OVER OVERLAY ==================== -->
+      <div id="gameover-overlay" class="modal-overlay" role="dialog" aria-modal="true" hidden>
+        <div class="result-card result-card--lose">
+          <h2 class="result-title">GAME OVER!</h2>
+          <p class="result-sub">WRONG HOUSE SELECTED!</p>
+          <p id="lose-detail" class="lose-detail"></p>
+          <div class="result-stats">
+            <div class="result-row"><span>Incorrectly Selected</span><strong id="lose-picked">--</strong></div>
+            <div class="result-row"><span>Expected Nearest</span><strong id="lose-expected">--</strong></div>
+            <div class="result-row"><span>Remaining Houses</span><strong id="lose-remaining">0</strong></div>
+          </div>
+          <div class="order-box">
+            <div class="order-title">CORRECT SERVING ORDER</div>
+            <ul id="lose-order-list" class="order-list"></ul>
+          </div>
+          <div class="result-actions">
+            <button id="btn-lose-again" class="arcade-btn arcade-btn--orange" type="button">TRY AGAIN</button>
+            <button id="btn-lose-menu" class="arcade-btn arcade-btn--purple" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
